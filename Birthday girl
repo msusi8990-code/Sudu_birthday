@@ -1,0 +1,201 @@
+<!DOCTYPE html><html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Sudu 💖</title><style>
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+  color: #fff;
+  text-align: center;
+  overflow-x: hidden;
+}
+
+/* Start Screen */
+#startScreen {
+  position: fixed;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(135deg, #ff758c, #ff7eb3);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  z-index: 999;
+}
+
+.startBtn {
+  background: white;
+  color: #ff4b5c;
+  padding: 15px 25px;
+  border-radius: 30px;
+  cursor: pointer;
+  margin-top: 20px;
+}
+
+/* Main */
+#mainContent { display: none; }
+
+/* Hearts */
+.heart {
+  position: fixed;
+  bottom: -10px;
+  animation: floatUp 5s linear infinite;
+}
+@keyframes floatUp {
+  0% {transform: translateY(0);}
+  100% {transform: translateY(-100vh);}
+}
+
+/* Fireworks */
+.firework {
+  position: fixed;
+  font-size: 24px;
+  animation: explode 1s ease-out;
+}
+@keyframes explode {
+  0% {transform: scale(0);}
+  100% {transform: scale(2); opacity: 0;}
+}
+
+/* Sections */
+section { padding: 60px 20px; }
+h1 { font-size: 40px; }
+p { font-size: 18px; max-width: 650px; margin: auto; }
+
+/* Gallery */
+.gallery img {
+  width: 90%;
+  max-width: 300px;
+  border-radius: 15px;
+  margin: 10px;
+}
+
+/* Button */
+.btn {
+  background: white;
+  color: #ff4b5c;
+  padding: 12px 22px;
+  border-radius: 25px;
+  cursor: pointer;
+  margin-top: 20px;
+}
+
+.hidden { display: none; }
+</style></head><body><!-- 💖 START --><div id="startScreen">
+  <h1>💌 A Surprise for You</h1>
+  <p>Only for Sudu 😌</p>
+  <div class="startBtn" onclick="startSite()">Tap to Open 💖</div>
+</div><!-- 🎶 MUSIC --><audio id="music" loop>
+  <source src="https://getsnap.link/DfcCukKqLnb?share_arg3=copy%20link" type="audio/mpeg">
+</audio><!-- MAIN --><div id="mainContent"><!-- Hearts --><script>
+setInterval(() => {
+  const heart = document.createElement("div");
+  heart.className = "heart";
+  heart.innerHTML = "💖";
+  heart.style.left = Math.random() * 100 + "vw";
+  document.body.appendChild(heart);
+  setTimeout(() => heart.remove(), 5000);
+}, 500);
+</script><!-- ⏳ COUNTDOWN --><section>
+<h1>⏳ Countdown 💖</h1>
+<p id="countdown"></p>
+</section><script>
+const birthday = new Date("June 11, 2026 00:00:00").getTime();
+let fired = false;
+
+setInterval(function() {
+  const now = new Date().getTime();
+  const d = birthday - now;
+
+  const days = Math.floor(d/(1000*60*60*24));
+  const hours = Math.floor((d%(1000*60*60*24))/(1000*60*60));
+  const minutes = Math.floor((d%(1000*60*60))/(1000*60));
+  const seconds = Math.floor((d%(1000*60))/1000);
+
+  document.getElementById("countdown").innerHTML =
+  days+"d "+hours+"h "+minutes+"m "+seconds+"s";
+
+  if (d < 0) {
+    document.getElementById("countdown").innerHTML =
+    "🎉 IT'S YOUR BIRTHDAY SUDU 💖🎂";
+
+    if (!fired) {
+      fireworks();
+      fired = true;
+    }
+  }
+}, 1000);
+
+/* 🎆 Fireworks */
+function fireworks() {
+  for (let i = 0; i < 30; i++) {
+    const fw = document.createElement("div");
+    fw.className = "firework";
+    fw.innerHTML = "🎆";
+    fw.style.left = Math.random()*100+"vw";
+    fw.style.top = Math.random()*100+"vh";
+    document.body.appendChild(fw);
+    setTimeout(()=>fw.remove(),1000);
+  }
+}
+</script><!-- 💖 HERO --><section>
+<h1>Happy Birthday Sudu 🎂💖</h1>
+<img src="1000389969.png" style="width:90%; max-width:350px; border-radius:20px;">
+<p id="typing"></p>
+</section><!-- 💌 MESSAGE --><section>
+<h1>💌 For You</h1>
+<p>
+Sudu… you’re my favorite person 😌💖  
+I annoy you, you annoy me… but we still stay 😂  
+</p>
+</section><!-- 📸 GALLERY --><section>
+<h1>📸 Our Memories</h1>
+<div class="gallery">
+<img src="1000389971.png">
+<img src="1000389972.png">
+<img src="1000389974.png">
+<img src="1000389975.png">
+<img src="1000389945.png">
+<img src="1000389977.png">
+</div>
+</section><!-- 🎁 FINAL --><section>
+<h1>🎁 Final</h1>
+<div class="btn" onclick="showMessage()">Click Me 😏</div><p id="secret" class="hidden">
+No matter what happens…  
+I’m never letting you go 💖  
+Happy Birthday Sudu 🎂✨  
+</p>
+</section></div><script>
+function startSite() {
+  document.getElementById("startScreen").style.display = "none";
+  document.getElementById("mainContent").style.display = "block";
+  document.getElementById("music").play();
+  typeText();
+}
+
+/* 💬 Typing Effect */
+const text = "This is not just a website… it’s a gift for you 💖";
+let i = 0;
+
+function typeText() {
+  if (i < text.length) {
+    document.getElementById("typing").innerHTML += text.charAt(i);
+    i++;
+    setTimeout(typeText, 50);
+  }
+}
+
+function showMessage(){
+  document.getElementById("secret").style.display="block";
+}
+</script></body>
+</html>
+1000389969.png
+1000389971.png
+1000389972.png
+1000389974.png
+1000389975.png
+1000389945.png
+1000389977.png
